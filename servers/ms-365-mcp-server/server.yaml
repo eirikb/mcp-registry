@@ -16,7 +16,7 @@ meta:
 about:
   title: Microsoft 365
   description: A Model Context Protocol (MCP) server for interacting with Microsoft 365 and Office services through the Graph API
-  icon: https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Microsoft_logo.svg/200px-Microsoft_logo.svg.png
+  icon: https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg
 
 source:
   project: https://github.com/softeria/ms-365-mcp-server
@@ -42,16 +42,27 @@ config:
       env: MS365_MCP_TENANT_ID
       example: common
       description: Tenant ID (use 'common' for multi-tenant or personal accounts)
-  parameters:
-    - name: org_mode
-      env: MS365_MCP_ORG_MODE
-      example: "true"
-      description: Enable organization/work account mode
-    - name: read_only
-      env: READ_ONLY
-      example: "true"
-      description: Enable read-only mode (disable write operations)
-    - name: enabled_tools
-      env: ENABLED_TOOLS
+  env:
+    - name: MS365_MCP_ORG_MODE
+      example: "false"
+      value: "{{ms-365-mcp-server.org_mode}}"
+    - name: READ_ONLY
+      example: "false"
+      value: "{{ms-365-mcp-server.read_only}}"
+    - name: ENABLED_TOOLS
       example: "mail,calendar"
-      description: Comma-separated list of enabled tool patterns
+      value: "{{ms-365-mcp-server.enabled_tools}}"
+  parameters:
+    type: object
+    properties:
+      org_mode:
+        type: string
+        description: Enable organization/work account mode
+        default: "false"
+      read_only:
+        type: string
+        description: Enable read-only mode (disable write operations)
+        default: "false"
+      enabled_tools:
+        type: string
+        description: Comma-separated list of enabled tool patterns
